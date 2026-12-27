@@ -1,0 +1,43 @@
+.writing-assistant-page {
+  --green100: #f1fff3;
+  --green200: #c4fed0;
+  --green300: #91fbac;
+  --green400: #0af57c;
+  --green500: #22ac59;
+  --green600: #1e532f;
+  --purple100: #f6ebff;
+  --purple200: #e3c4ff;
+  --purple300: #b674fb;
+  --purple400: #7c0af5;
+  --purple500: #5b15ac;
+  --purple600: #3c1568;
+  --gray100: #fbfafc;
+  --gray200: #f1f0f2;
+  --gray300: #dcd9de;
+  --gray400: #bcbabf;
+  --gray500: #a3a1a6;
+  --gray600: #716f73;
+  --gray700: #535254;
+  --gray800: #333234;
+  --gray900: #19191a;
+  --red100: #fce3e3;
+  --red200: #fcc2c2;
+  --red300: #fa7373;
+  --red400: #e40808;
+  --red500: #b70707;
+  --red600: #770808;
+  background: #fff;
+  color: #19191a;
+  font-family: "Onest", system-ui, sans-serif;
+  margin-inline: auto;
+  width: 1440px;
+}
+
+/* The page cards provide the frame, so the exported screen roots keep only
+   their own inner content. */
+.writing-assistant-card > div {
+  border: 0 !important;
+  border-radius: 0 !important;
+  flex-shrink: 0;
+  overflow: visible !important;
+}

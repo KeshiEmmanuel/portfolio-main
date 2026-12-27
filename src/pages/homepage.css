@@ -1,0 +1,391 @@
+.portfolio-page {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: clip;
+  background: #fff;
+  color: #19191a;
+}
+
+.portfolio-canvas {
+  box-sizing: border-box;
+  display: flex;
+  width: min(2131px, 100%);
+  flex-direction: column;
+  align-items: center;
+  gap: 47px;
+  margin-inline: auto;
+  padding: 100px clamp(16px, calc((100% - 1025px) / 2), 553px);
+}
+
+.portfolio-intro {
+  width: 627px;
+  max-width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #333234;
+  font-family: "Onest", system-ui, sans-serif;
+}
+
+.portfolio-intro h1 {
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  color: #19191a;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 22px;
+}
+
+.portfolio-intro p {
+  margin: 0;
+  color: #333234;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 20px;
+}
+
+.portfolio-intro a {
+  color: #19191a;
+  font-weight: 500;
+  text-decoration: underline 1px;
+  text-underline-position: from-font;
+}
+
+.portfolio-link-ink {
+  color: #19191a;
+}
+
+.portfolio-link-weight {
+  font-weight: 500;
+}
+
+.portfolio-link-space {
+  white-space: pre;
+}
+
+.portfolio-link-muted {
+  color: #535254;
+  font-weight: 400;
+}
+
+.portfolio-intro a.portfolio-contact-button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  min-height: 33px;
+  overflow: clip;
+  overflow-wrap: anywhere;
+  padding-block: 6px;
+  padding-inline: 16px;
+  border-radius: 8px;
+  background-image: linear-gradient(
+    in oklab 179.14deg,
+    #535254 3.83%,
+    #333234 22.19%,
+    #19191a 96.23%
+  );
+  box-shadow: #19191a 0 1px 2px inset;
+  color: #f1f0f2;
+  font-synthesis: none;
+  text-decoration: none;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+}
+
+.portfolio-intro a.portfolio-contact-button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background-image: linear-gradient(
+    in oklab 179.14deg,
+    #5d5c5e 3.83%,
+    #3b3a3c 22.19%,
+    #202021 96.23%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+}
+
+.portfolio-intro a.portfolio-contact-button:hover::before {
+  opacity: 1;
+}
+
+.portfolio-contact-button__label {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: max-content;
+  color: #f1f0f2;
+  font-family: "Onest", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.portfolio-intro a.portfolio-contact-button:focus-visible {
+  outline: 2px solid #22ac59;
+  outline-offset: 3px;
+}
+
+.portfolio-work {
+  position: relative;
+  display: flex;
+  width: 1025px;
+  max-width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+}
+
+.portfolio-row {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+}
+
+.portfolio-ui {
+  display: block;
+  flex-shrink: 0;
+  height: auto;
+}
+
+.portfolio-ui-link {
+  display: contents;
+}
+
+.portfolio-ui-link:focus-visible .portfolio-ui {
+  outline: 2px solid #22ac59;
+  outline-offset: 3px;
+}
+
+.portfolio-row--top {
+  width: 906px;
+  gap: 20px;
+}
+
+.portfolio-ui--booking,
+.portfolio-ui--calendar {
+  width: 443px;
+  height: 445px;
+}
+
+.portfolio-row--details {
+  width: 912px;
+  gap: 31px;
+}
+
+.portfolio-ui--sidebar {
+  width: 322px;
+  height: 282px;
+}
+
+.portfolio-ui--contact {
+  width: 559px;
+  height: 445px;
+}
+
+.portfolio-row--spacer {
+  width: 559px;
+  height: 335px;
+  align-items: flex-end;
+}
+
+.portfolio-ui--tool-menu {
+  position: absolute;
+  top: 798px;
+  left: 24px;
+  width: 370px;
+  height: 445px;
+}
+
+.portfolio-ui--composer {
+  position: absolute;
+  top: 948px;
+  left: 418px;
+  width: 559px;
+  height: 335px;
+}
+
+.portfolio-row--writing {
+  width: 1025px;
+  gap: 44px;
+}
+
+.portfolio-ui--inline-editor {
+  width: 443px;
+  height: 445px;
+}
+
+.portfolio-ui--writing-assistant {
+  width: 538px;
+  height: 445px;
+}
+
+.portfolio-row--mailbox {
+  width: 930px;
+  gap: 44px;
+}
+
+.portfolio-ui--mailbox,
+.portfolio-ui--exeat {
+  width: 443px;
+  height: 408px;
+}
+
+@media (max-width: 1056px) {
+  .portfolio-work {
+    gap: clamp(20px, 3.32vw, 34px);
+  }
+
+  .portfolio-row--top {
+    width: 88.39%;
+    gap: 2.21%;
+  }
+
+  .portfolio-ui--booking,
+  .portfolio-ui--calendar {
+    width: 48.895%;
+    height: auto;
+  }
+
+  .portfolio-row--details {
+    width: 89%;
+    gap: 3.4%;
+  }
+
+  .portfolio-ui--sidebar {
+    width: auto;
+    height: auto;
+    flex: 322 1 0;
+  }
+
+  .portfolio-ui--contact {
+    width: auto;
+    height: auto;
+    flex: 559 1 0;
+  }
+
+  .portfolio-row--spacer {
+    width: 54.54%;
+    height: auto;
+    aspect-ratio: 559 / 335;
+  }
+
+  .portfolio-ui--tool-menu {
+    top: 36.04%;
+    left: 2.34%;
+    width: 36.1%;
+    height: auto;
+  }
+
+  .portfolio-ui--composer {
+    top: 42.82%;
+    left: 40.78%;
+    width: 54.54%;
+    height: auto;
+  }
+
+  .portfolio-row--writing {
+    width: 100%;
+    gap: 4.3%;
+  }
+
+  .portfolio-ui--inline-editor {
+    width: auto;
+    height: auto;
+    flex: 443 1 0;
+  }
+
+  .portfolio-ui--writing-assistant {
+    width: auto;
+    height: auto;
+    flex: 538 1 0;
+  }
+
+  .portfolio-row--mailbox {
+    width: 90.73%;
+    gap: 4.73%;
+  }
+
+  .portfolio-ui--mailbox,
+  .portfolio-ui--exeat {
+    width: auto;
+    height: auto;
+    flex: 1 1 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .portfolio-canvas {
+    gap: 28px;
+    padding-block: 48px 56px;
+  }
+
+  .portfolio-intro h1 {
+    font-size: 18px;
+  }
+
+  .portfolio-intro p {
+    font-size: 15px;
+    line-height: 20px;
+  }
+
+  .portfolio-work {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .portfolio-row,
+  .portfolio-row--top,
+  .portfolio-row--details,
+  .portfolio-row--writing,
+  .portfolio-row--mailbox {
+    width: 100%;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .portfolio-row--spacer {
+    display: none;
+  }
+
+  .portfolio-ui,
+  .portfolio-ui--booking,
+  .portfolio-ui--calendar,
+  .portfolio-ui--sidebar,
+  .portfolio-ui--contact,
+  .portfolio-ui--tool-menu,
+  .portfolio-ui--composer,
+  .portfolio-ui--inline-editor,
+  .portfolio-ui--writing-assistant,
+  .portfolio-ui--mailbox,
+  .portfolio-ui--exeat {
+    position: static;
+    width: 100%;
+    height: auto;
+    flex: 0 0 auto;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-intro a.portfolio-contact-button,
+  .portfolio-intro a.portfolio-contact-button::before {
+    transition: none;
+  }
+}
+

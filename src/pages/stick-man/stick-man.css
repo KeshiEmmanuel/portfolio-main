@@ -1,0 +1,56 @@
+.automate-freight-page__step {
+  position: relative;
+}
+
+.stick-man__scene {
+  display: inline;
+}
+
+.stick-man__word {
+  display: inline-block;
+}
+
+.stick-man__anchor {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+  pointer-events: none;
+  user-select: none;
+}
+
+.stick-man__rig-window {
+  position: absolute;
+  bottom: var(--stick-man-window-bottom, 0px);
+  left: var(--stick-man-window-left);
+  width: var(--stick-man-window-width);
+  height: var(--stick-man-window-height);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.stick-man__figure {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--gray700, #535254);
+}
+
+.stick-man__figure line,
+.stick-man__figure path,
+.stick-man__figure rect,
+.stick-man__figure circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.stick-man__head {
+  fill: #fff;
+}
+
+.automate-freight-page__step[data-wrap="balance"] {
+  text-wrap: balance;
+}

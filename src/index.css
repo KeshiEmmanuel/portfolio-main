@@ -19,7 +19,7 @@ body {
 }
 
 @theme inline {
-  --font-primary: "Inter";
+  --font-primary: "Onest";
   --font-secondary: "Geist";
   --font-mono: "Kode Mono";
   --font-display: "Licorice";
@@ -72,6 +72,20 @@ body {
   border-radius: 4px;
   box-shadow: 0 1px 0.5px 0 #ccd0d499;
   background-color: rgb(246, 246, 246);
+}
+
+.gshadow {
+  box-shadow:
+    0px 2px 4px 0px rgba(35, 35, 35, 0.03),
+    0px 1px 2px 0px rgba(35, 35, 35, 0.04),
+    0px 0px 0px 1px rgb(231, 231, 231);
+}
+.confirm-btn {
+  background-color: #0af57c;
+  padding-inline: 6px;
+  border-radius: 6px;
+  padding-block: 3px;
+  box-shadow: inset 0px 4px 4px 0px rgba(145, 251, 172, 0.072);
 }
 :root {
   --radius: 0.625rem;

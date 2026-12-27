@@ -1,0 +1,166 @@
+.automate-freight-page {
+  --gray200: #f1f0f2;
+  --gray600: #716f73;
+  --gray700: #535254;
+  --gray800: #333234;
+  --gray900: #19191a;
+  --font-h4: 20px;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: #fff;
+  color: var(--gray900);
+  font-family: "Onest", system-ui, sans-serif;
+}
+
+.automate-freight-page__stage {
+  box-sizing: border-box;
+  display: flex;
+  width: min(1440px, 100%);
+  min-height: 100vh;
+  min-height: 100svh;
+  justify-content: center;
+  margin-inline: auto;
+  padding-block: clamp(72px, 18.8889vw, 272px)
+    clamp(72px, 9.4444vw, 136px);
+}
+
+.automate-freight-page__column {
+  display: flex;
+  width: min(501px, calc(100% - 48px));
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(72px, 18.8889vw, 272px);
+  margin-left: 33px;
+}
+
+.automate-freight-page__hero {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.automate-freight-page__hero h1,
+.automate-freight-page__process h2 {
+  margin: 0;
+  color: var(--gray900);
+  font-size: var(--font-h4);
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.automate-freight-page__lede {
+  width: 100%;
+  margin: 0;
+  color: var(--gray700);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.automate-freight-page__cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  box-sizing: border-box;
+  width: max-content;
+  min-height: 33px;
+  align-items: center;
+  gap: 16px;
+  overflow: clip;
+  overflow-wrap: anywhere;
+  padding: 6px 16px;
+  border-radius: 8px;
+  background-color: var(--gray800);
+  background-image: linear-gradient(
+    in oklab 179.14deg,
+    var(--gray800) 11.76%,
+    #484749 28.45%,
+    var(--gray600) 48.07%,
+    var(--gray700) 66.8%,
+    70.64%,
+    #3b3a3c 76.05%,
+    81.62%,
+    var(--gray800) 87.45%
+  );
+  box-shadow: var(--gray900) 0 1px 2px inset;
+  color: var(--gray200);
+  font-family: "Onest", system-ui, sans-serif;
+  text-decoration: none;
+  transition: filter 180ms ease-out;
+}
+
+.automate-freight-page__cta:hover {
+  filter: brightness(1.12);
+}
+
+.automate-freight-page__cta:focus-visible {
+  outline: 2px solid #22ac59;
+  outline-offset: 3px;
+}
+
+.automate-freight-page__cta-label {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: max-content;
+  color: var(--gray200);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.automate-freight-page__process {
+  display: flex;
+  width: min(495px, 100%);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.automate-freight-page__process-head {
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.automate-freight-page__eyebrow {
+  align-self: stretch;
+  margin: 0;
+  color: var(--gray800);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.automate-freight-page__steps {
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.automate-freight-page__steps p {
+  align-self: stretch;
+  margin: 0;
+  color: var(--gray700);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+@media (max-width: 640px) {
+  .automate-freight-page__column {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .automate-freight-page__cta {
+    transition: none;
+  }
+}
