@@ -91,12 +91,20 @@ const HomePage = () => {
               </a>
             </span>
           </p>
-          <a
-            className="portfolio-contact-button"
-            href="mailto:keshichukwuebuka@gmail.com?subject=Lets%20work%20together"
-          >
-            <span className="portfolio-contact-button__label">Let&apos;s talk</span>
-          </a>
+          <div className="portfolio-intro__actions">
+            <a
+              className="portfolio-contact-button"
+              href="mailto:keshichukwuebuka@gmail.com?subject=Lets%20work%20together"
+            >
+              <span className="portfolio-contact-button__label">Let&apos;s talk</span>
+            </a>
+            <Link
+              className="portfolio-freight-link"
+              to="/automate-your-freight-team"
+            >
+              Automate your freight team
+            </Link>
+          </div>
         </motion.header>
 
         <section
