@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { HeroAnimation } from "./hero/HeroAnimation";
 import { WatchingStep } from "./stick-man/WatchingStep";
 import { RankingStep } from "./stick-man/RankingStep";
 import { BuildingStep } from "./stick-man/BuildingStep";
@@ -11,27 +12,44 @@ const AutomateFreightTeamPage = () => {
 
   return (
     <main className="automate-freight-page">
-    <div className="automate-freight-page__stage">
-      <div className="automate-freight-page__column">
-        <header className="automate-freight-page__hero">
-          <h1>Erase the manual work in your freight team using me</h1>
-          <p className="automate-freight-page__lede">
-            I’m a fractional AI engineer for freight forwarders and customs
-            brokers. I come into your company, find the jobs your team still
-            does by hand, and automate them with AI, checked by your people.
-          </p>
-          <a
-            className="automate-freight-page__cta"
-            href="mailto:keshichukwuebuka@gmail.com?subject=Lets%20work%20together"
-          >
-            <span className="automate-freight-page__cta-label">Lets talk</span>
-          </a>
-        </header>
+      <section className="automate-freight-page__hero-layout">
+        <div className="automate-freight-page__hero-wrapper">
+          <header className="automate-freight-page__hero">
+            <h1>Erase the manual work in your marketing team</h1>
+            <p className="automate-freight-page__lede">
+              I’m a fractional AI engineer for law marketing firms. I come into
+              your firm, find the jobs your team still does by hand, and
+              automate them with AI, checked by your people.
+            </p>
+            <a
+              className="automate-freight-page__cta"
+              href="mailto:keshichukwuebuka@gmail.com?subject=Lets%20work%20together"
+            >
+              <span
+                className="automate-freight-page__cta-sheen"
+                aria-hidden="true"
+              />
+              <span
+                className="automate-freight-page__cta-depth"
+                aria-hidden="true"
+              />
+              <span className="automate-freight-page__cta-label">
+                Lets talk
+              </span>
+            </a>
+          </header>
 
-        <section
-          className="automate-freight-page__process"
-          aria-labelledby="automate-freight-process-title"
-        >
+          <div className="automate-freight-page__hero-animation">
+            <HeroAnimation />
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="automate-freight-page__process-layout"
+        aria-labelledby="automate-freight-process-title"
+      >
+        <div className="automate-freight-page__process">
           <div className="automate-freight-page__process-head">
             <p ref={processLabelRef} className="automate-freight-page__eyebrow">
               How I work
@@ -48,9 +66,8 @@ const AutomateFreightTeamPage = () => {
               <ResultsStep />
             </StickManPlaybackProvider>
           </div>
-        </section>
-      </div>
-    </div>
+        </div>
+      </section>
     </main>
   );
 };

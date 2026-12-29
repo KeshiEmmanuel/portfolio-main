@@ -1,0 +1,484 @@
+/* Animated multi-turn demo built from the "Alex - AI Exeat Agent Revamp"
+   frame on the Color page in Paper (empty state + Alex-chat UI styles). */
+.exeat-demo {
+  --exeat-black: #000000;
+  --exeat-gray100: #fbfafc;
+  --exeat-gray200: #f1f0f2;
+  --exeat-gray300: #dcd9de;
+  --exeat-gray400: #bcbabf;
+  --exeat-gray500: #a3a1a6;
+  --exeat-gray600: #716f73;
+  --exeat-gray800: #333234;
+  --exeat-logo-ink: #262526;
+  width: 499px;
+  height: 600px;
+  font-family: "Onest", system-ui, sans-serif;
+}
+
+.exeat-panel {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  width: 499px;
+  height: 600px;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  color: var(--exeat-gray800);
+  font-family: "Onest", system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  font-synthesis: none;
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.exeat-topbar {
+  display: flex;
+  height: 36px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+}
+
+.exeat-replay {
+  appearance: none;
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--exeat-gray600);
+  font: inherit;
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.exeat-replay svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .exeat-replay:hover {
+    background: var(--exeat-gray100);
+    color: var(--exeat-gray800);
+  }
+}
+
+.exeat-replay:active {
+  background: var(--exeat-gray200);
+}
+
+.exeat-replay:focus-visible {
+  outline: 2px solid var(--exeat-gray800);
+  outline-offset: 2px;
+}
+
+.exeat-stage {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.exeat-thread {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0 0 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.exeat-thread::-webkit-scrollbar {
+  display: none;
+}
+
+.exeat-thread__inner {
+  display: flex;
+  width: 100%;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.exeat-dock {
+  position: relative;
+  width: 499px;
+  height: 180px;
+  flex: 0 0 180px;
+  margin-top: 8px;
+  will-change: transform;
+}
+
+/* Greeting + empty-state composer (Paper a3BG / 34M-0).
+   The greeting sits still while the dock slides down, so it fades out in
+   place instead of travelling with the composer. The 220px empty-state block
+   (30 greeting + 10 gap + 180 composer) is centred in the 600px panel; the
+   stage starts 36px down under the topbar, hence top: 154px. */
+.exeat-greeting {
+  position: absolute;
+  top: 154px;
+  left: 0;
+  display: flex;
+  width: max-content;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--exeat-black);
+  white-space: nowrap;
+}
+
+.exeat-greeting__text {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.exeat-greeting__hi {
+  flex-shrink: 0;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+.exeat-greeting__title {
+  flex-shrink: 0;
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.02em;
+}
+
+.exeat-composer {
+  box-sizing: border-box;
+  display: flex;
+  width: 499px;
+  height: 180px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--exeat-gray200);
+  overflow: clip;
+}
+
+.exeat-composer__field {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.exeat-composer__placeholder,
+.exeat-composer__text {
+  box-sizing: border-box;
+  width: 100%;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+.exeat-composer__placeholder {
+  color: var(--exeat-gray600);
+  white-space: nowrap;
+}
+
+.exeat-composer__text {
+  color: var(--exeat-gray800);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.exeat-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 20px;
+  margin-left: 1px;
+  vertical-align: top;
+  background: var(--exeat-gray800);
+  animation: exeat-caret-blink 1.06s linear infinite;
+}
+
+@keyframes exeat-caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  46%,
+  88% {
+    opacity: 0;
+  }
+  89%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.exeat-composer__actions {
+  display: flex;
+  align-self: stretch;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.exeat-composer__plus {
+  display: block;
+  flex-shrink: 0;
+  color: var(--exeat-gray600);
+}
+
+.exeat-composer__send {
+  display: flex;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--exeat-gray600);
+  transform-origin: 50% 50%;
+  will-change: transform;
+  transition: color 140ms ease;
+}
+
+.exeat-composer__send.is-ready {
+  color: var(--exeat-gray800);
+}
+
+.exeat-composer__send svg {
+  display: block;
+}
+
+/* Thread message styles (Paper 35R-0 "Alex-chat UI styles") */
+.exeat-message--user {
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.exeat-bubble {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--exeat-gray200);
+  color: var(--exeat-gray800);
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.exeat-message--alex {
+  display: flex;
+  max-width: 100%;
+  align-self: flex-start;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 2px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+.exeat-reply__text {
+  display: block;
+  max-width: 465px;
+  min-width: 0;
+  flex: 0 1 auto;
+  color: var(--exeat-gray800);
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+.exeat-word-group {
+  display: inline-block;
+}
+
+.exeat-logo-wrap {
+  display: block;
+  width: 26px;
+  height: 25px;
+  flex-shrink: 0;
+  transform-origin: 50% 50%;
+}
+
+.exeat-logo {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+}
+
+.exeat-logo__body {
+  position: absolute;
+  display: block;
+  background: var(--exeat-logo-ink);
+}
+
+.exeat-logo__eye {
+  position: absolute;
+  display: block;
+  background: var(--exeat-gray200);
+}
+
+.exeat-logo__body--working {
+  background: var(--exeat-gray300);
+}
+
+.exeat-logo__eye--working {
+  background: var(--exeat-gray200);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.exeat-logo-eyes {
+  position: absolute;
+  inset: 0;
+  display: block;
+  will-change: transform;
+}
+
+.exeat-working__text {
+  display: block;
+  max-width: 465px;
+  min-width: 0;
+  flex: 0 1 auto;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+.exeat-shimmer {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  background-image: linear-gradient(
+    in oklab 271.28deg,
+    var(--exeat-gray500) 47.16%,
+    var(--exeat-gray600) 52.85%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.exeat-sheen {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.exeat-sheen__band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 20%;
+  min-width: 42px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(255 255 255 / 0.82) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%);
+  animation: exeat-sheen 1.7s linear infinite;
+  will-change: transform;
+}
+
+@keyframes exeat-sheen {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(620%);
+  }
+}
+
+/* After-thought state (Paper a39M "Alex after thought UI") */
+.exeat-message--thought {
+  display: flex;
+  max-width: 100%;
+  align-self: flex-start;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 4px 2px;
+  border-radius: 14px;
+}
+
+.exeat-thought-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+}
+
+.exeat-thought-time {
+  color: var(--exeat-gray400);
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.exeat-thought-answer {
+  display: block;
+  max-width: 495px;
+  color: var(--exeat-gray800);
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+/* Pause state (offscreen) and reduced motion */
+.exeat-demo[data-paused="true"] .exeat-sheen__band,
+.exeat-demo[data-paused="true"] .exeat-caret {
+  animation-play-state: paused;
+}
+
+.exeat-demo--reduced .exeat-sheen,
+.exeat-demo--reduced .exeat-caret {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exeat-sheen,
+  .exeat-caret {
+    display: none;
+  }
+
+  .exeat-replay,
+  .exeat-composer__send {
+    transition: none;
+  }
+}

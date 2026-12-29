@@ -88,8 +88,8 @@ export const productScreenSpecs: Record<string, ProductScreenSpec[]> = {
     {
       key: "exeat",
       label: "Exeat request chat screen",
-      width: 443,
-      height: 408,
+      width: 499,
+      height: 600,
       Component: ExeatRequestScreen,
     },
   ],

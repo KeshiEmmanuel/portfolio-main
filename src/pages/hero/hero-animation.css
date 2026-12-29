@@ -1,0 +1,229 @@
+/* Hero animation inside the 732×200 "Hero animation frame".
+   One shared 3.5s loop; all moving parts use the same duration so they stay in
+   sync. Rest state runs from 70% → 100% (≈1s) before the loop restarts. */
+.hero-animation {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.hero-animation__scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-animation__gear,
+.hero-animation__shake,
+.hero-animation__sheet {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ----- Step 1: gears turn (0 → 26%) and the machine gives a tiny shake (0 → 16%) ----- */
+.hero-animation__gear--large {
+  animation: hero-gear-large 3.5s infinite;
+}
+
+.hero-animation__gear--small {
+  animation: hero-gear-small 3.5s infinite;
+}
+
+@keyframes hero-gear-large {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  26%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-gear-small {
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  26%,
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+.hero-animation__shake {
+  animation: hero-machine-shake 3.5s infinite;
+}
+
+@keyframes hero-machine-shake {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  3% {
+    transform: translate(-0.7px, 0.9px) rotate(-0.5deg);
+  }
+  6% {
+    transform: translate(0.8px, -0.8px) rotate(0.55deg);
+  }
+  9% {
+    transform: translate(-0.8px, 0.3px) rotate(-0.45deg);
+  }
+  12% {
+    transform: translate(0.7px, -0.4px) rotate(0.35deg);
+  }
+  15% {
+    transform: translate(-0.3px, 0.2px) rotate(-0.15deg);
+  }
+  16%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+/* ----- Steps 2–4: paper pops out of the cone, arcs to the door, slips in ----- */
+/* Horizontal travel: held at the cone mouth, popped out (16→24%), then a
+   smooth ease-in-out across to the door (24→52%) and a nudge inside (52→58%). */
+.hero-animation__paper-x {
+  transform: translateX(390.09px);
+  animation: hero-paper-x 3.5s infinite;
+}
+
+@keyframes hero-paper-x {
+  0%,
+  15%,
+  16% {
+    transform: translateX(181.53px);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  24% {
+    transform: translateX(213px);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  52% {
+    transform: translateX(567.18px);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  58%,
+  100% {
+    transform: translateX(573px);
+  }
+}
+
+/* Vertical travel: rises out of the mouth (16→24%), floats up the arc and
+   decelerates at the apex (24→38%), then falls into the door (38→52%). */
+.hero-animation__paper-y {
+  transform: translateY(35.82px);
+  animation: hero-paper-y 3.5s infinite;
+}
+
+@keyframes hero-paper-y {
+  0%,
+  15%,
+  16% {
+    transform: translateY(87.82px);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  24% {
+    transform: translateY(73.25px);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  38% {
+    transform: translateY(35.82px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.85, 0.55);
+  }
+  52% {
+    transform: translateY(103.52px);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  58%,
+  100% {
+    transform: translateY(105.75px);
+  }
+}
+
+/* Sheet scale, tilt and visibility: hidden inside the cone before the pop,
+   shrinks slightly along the flight, then disappears into the door. */
+.hero-animation__sheet {
+  opacity: 1;
+  transform: rotate(-4deg) scale(0.9);
+  animation: hero-paper-sheet 3.5s infinite;
+}
+
+@keyframes hero-paper-sheet {
+  0%,
+  15% {
+    opacity: 0;
+    transform: rotate(-12deg) scale(0.34);
+  }
+  16% {
+    opacity: 1;
+    transform: rotate(-12deg) scale(0.34);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  24% {
+    opacity: 1;
+    transform: rotate(8deg) scale(1);
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  38% {
+    opacity: 1;
+    transform: rotate(-4deg) scale(0.9);
+    animation-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  52% {
+    opacity: 1;
+    transform: rotate(0deg) scale(0.78);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  58% {
+    opacity: 0;
+    transform: rotate(0deg) scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(0deg) scale(0.4);
+  }
+}
+
+/* ----- Step 4: the firm gives a small bounce as the paper goes in ----- */
+.hero-animation__bounce {
+  animation: hero-firm-bounce 3.5s infinite;
+}
+
+@keyframes hero-firm-bounce {
+  0%,
+  52% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  56% {
+    transform: translateY(-7px);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5);
+  }
+  62% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  66% {
+    transform: translateY(-2.6px);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5);
+  }
+  70%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Reduced motion: no movement, just the still with the paper mid-flight
+   (the base transforms above place it at the top of the arc). */
+@media (prefers-reduced-motion: reduce) {
+  .hero-animation__gear,
+  .hero-animation__shake,
+  .hero-animation__bounce,
+  .hero-animation__paper-x,
+  .hero-animation__paper-y,
+  .hero-animation__sheet {
+    animation: none;
+  }
+}

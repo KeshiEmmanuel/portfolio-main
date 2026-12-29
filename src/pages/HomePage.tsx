@@ -98,12 +98,6 @@ const HomePage = () => {
             >
               <span className="portfolio-contact-button__label">Let&apos;s talk</span>
             </a>
-            <Link
-              className="portfolio-freight-link"
-              to="/automate-your-freight-team"
-            >
-              Automate your freight team
-            </Link>
           </div>
         </motion.header>
 

@@ -10,7 +10,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route
-          path="/automate-your-freight-team"
+          path="/aized-your-team"
           element={<AutomateFreightTeamPage />}
         />
         <Route path="/writing-assistant" element={<WritingAssistantPage />} />

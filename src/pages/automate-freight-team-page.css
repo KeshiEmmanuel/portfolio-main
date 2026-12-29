@@ -5,6 +5,10 @@
   --gray800: #333234;
   --gray900: #19191a;
   --font-h4: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
   min-height: 100vh;
   min-height: 100svh;
   overflow-x: clip;
@@ -13,30 +17,30 @@
   font-family: "Onest", system-ui, sans-serif;
 }
 
-.automate-freight-page__stage {
+/* Hero Layout — full viewport height, content starts 180px down. */
+.automate-freight-page__hero-layout {
   box-sizing: border-box;
   display: flex;
-  width: min(1440px, 100%);
+  width: 100%;
   min-height: 100vh;
   min-height: 100svh;
-  justify-content: center;
-  margin-inline: auto;
-  padding-block: clamp(72px, 18.8889vw, 272px)
-    clamp(72px, 9.4444vw, 136px);
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(96px, 12.5vw, 180px);
+  overflow: clip;
 }
 
-.automate-freight-page__column {
+.automate-freight-page__hero-wrapper {
   display: flex;
-  width: min(501px, calc(100% - 48px));
+  width: 100%;
   flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(72px, 18.8889vw, 272px);
-  margin-left: 33px;
+  align-items: center;
+  gap: clamp(56px, 8.3333vw, 120px);
 }
 
 .automate-freight-page__hero {
   display: flex;
-  width: 100%;
+  width: min(501px, calc(100% - 48px));
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
@@ -65,31 +69,69 @@
   isolation: isolate;
   display: inline-flex;
   box-sizing: border-box;
-  width: max-content;
-  min-height: 33px;
+  height: 30px;
   align-items: center;
   gap: 16px;
   overflow: clip;
   overflow-wrap: anywhere;
   padding: 6px 16px;
+  border: 1px solid var(--gray900);
   border-radius: 8px;
-  background-color: var(--gray800);
+  background-color: var(--gray700);
   background-image: linear-gradient(
-    in oklab 179.14deg,
-    var(--gray800) 11.76%,
-    #484749 28.45%,
-    var(--gray600) 48.07%,
-    var(--gray700) 66.8%,
-    70.64%,
-    #3b3a3c 76.05%,
-    81.62%,
-    var(--gray800) 87.45%
+    in oklab 180deg,
+    var(--gray700) 1.66%,
+    28.95%,
+    #3b3b3b 49.48%,
+    #181818 76.82%,
+    #000000 98.31%
   );
-  box-shadow: var(--gray900) 0 1px 2px inset;
+  background-origin: border-box;
+  box-shadow: #00000033 0 -2px 0 inset;
   color: var(--gray200);
   font-family: "Onest", system-ui, sans-serif;
   text-decoration: none;
   transition: filter 180ms ease-out;
+}
+
+/* Glossy top sheen and the shaded lip at the bottom of the cap. Both are
+   absolutely positioned against the button's padding box (inside the border). */
+.automate-freight-page__cta-sheen {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  border-radius: 34px;
+  border-top: 1px solid #000000d1;
+  background-image: linear-gradient(
+    in oklab 180deg,
+    #ffffff7a 0%,
+    #ffffff2b 50%,
+    #ffffff00 100%
+  );
+  background-origin: border-box;
+  box-shadow: 0 8px 0 inset rgb(83 82 84 / 0.1);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.automate-freight-page__cta-depth {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  right: 0;
+  height: 7px;
+  border-radius: 8px;
+  border-bottom: 1px solid #000000;
+  background-image: linear-gradient(
+    in oklab 180deg,
+    #ffffff00 0%,
+    #00000038 100%
+  );
+  background-origin: border-box;
+  filter: blur(1px);
+  pointer-events: none;
 }
 
 .automate-freight-page__cta:hover {
@@ -112,9 +154,31 @@
   line-height: 20px;
 }
 
+/* Hero animation frame (Paper: 732×200 box below the title block). */
+.automate-freight-page__hero-animation {
+  width: min(732px, calc(100% - 32px));
+  height: clamp(112px, 27.3333vw, 200px);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+/* Process frame — its own full viewport-height section with the copy block
+   centred both ways. */
+.automate-freight-page__process-layout {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+}
+
 .automate-freight-page__process {
   display: flex;
-  width: min(495px, 100%);
+  width: min(569px, calc(100% - 48px));
   flex-direction: column;
   align-items: flex-start;
   gap: 12px;
@@ -153,10 +217,11 @@
   line-height: 20px;
 }
 
-@media (max-width: 640px) {
-  .automate-freight-page__column {
-    margin-left: 0;
-  }
+/* The first step keeps its 495px measure (same as the Paper frame); the
+   remaining three fill the 569px block. */
+.automate-freight-page__steps p:first-child {
+  width: 495px;
+  max-width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {

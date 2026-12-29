@@ -80,23 +80,6 @@
   gap: 16px;
 }
 
-.portfolio-intro a.portfolio-freight-link {
-  font-size: 14px;
-  line-height: 20px;
-  text-decoration: none;
-}
-
-.portfolio-intro a.portfolio-freight-link:hover {
-  text-decoration: underline 1px;
-  text-underline-position: from-font;
-}
-
-.portfolio-intro a.portfolio-freight-link:focus-visible {
-  outline: 2px solid #22ac59;
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
 .portfolio-intro a.portfolio-contact-button {
   position: relative;
   isolation: isolate;

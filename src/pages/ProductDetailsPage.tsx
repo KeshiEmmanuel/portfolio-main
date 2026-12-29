@@ -609,7 +609,9 @@ const ProductDetailsView = ({
                 >
                   <ScaledScreen
                     spec={screen}
-                    interactive={isReschedule}
+                    interactive={
+                      isReschedule || product.slug === "exeat-request"
+                    }
                     fitHeight={fitHeight}
                   />
                 </motion.div>
